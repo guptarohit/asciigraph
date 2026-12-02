@@ -1079,3 +1079,11 @@ func TestThresholdAcrossSeries(t *testing.T) {
 		t.Errorf("expected:\n%q\n\ngot:\n%q", expected, actual)
 	}
 }
+
+func TestPlotWidthOne(t *testing.T) {
+	got := Plot([]float64{2, 9}, Width(1))
+	want := Plot([]float64{2})
+	if got != want {
+		t.Errorf("Width(1) should plot the first sample:\ngot:\n%s\nwant:\n%s", got, want)
+	}
+}

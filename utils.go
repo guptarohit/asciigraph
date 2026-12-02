@@ -52,6 +52,9 @@ func linearInterpolate(before, after, atPoint float64) float64 {
 }
 
 func interpolateArray(data []float64, fitCount int) []float64 {
+	if fitCount == 1 {
+		return data[:1]
+	}
 
 	var interpolatedData []float64
 
