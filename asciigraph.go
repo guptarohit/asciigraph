@@ -62,11 +62,17 @@ func PlotMany(data [][]float64, options ...Option) string {
 		LineEnding: "\n",
 	}, options)
 
-	// Create a deep copy of the input data
+	// Create a deep copy of the input data. Infinite values cannot be placed
+	// on the grid, so they are treated as missing points like NaN.
 	dataCopy := make([][]float64, len(data))
 	for i, series := range data {
 		dataCopy[i] = make([]float64, len(series))
-		copy(dataCopy[i], series)
+		for j, v := range series {
+			if math.IsInf(v, 0) {
+				v = math.NaN()
+			}
+			dataCopy[i][j] = v
+		}
 	}
 	data = dataCopy
 
@@ -97,6 +103,10 @@ func PlotMany(data [][]float64, options ...Option) string {
 		if maxVal > maximum {
 			maximum = maxVal
 		}
+	}
+	if minimum > maximum {
+		// no finite values to plot
+		minimum, maximum = 0, 0
 	}
 	if config.LowerBound != nil && *config.LowerBound < minimum {
 		minimum = *config.LowerBound

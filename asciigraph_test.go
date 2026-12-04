@@ -1079,3 +1079,23 @@ func TestThresholdAcrossSeries(t *testing.T) {
 		t.Errorf("expected:\n%q\n\ngot:\n%q", expected, actual)
 	}
 }
+
+func TestPlotTreatsInfiniteValuesAsGaps(t *testing.T) {
+	inf := math.Inf(1)
+	got := PlotMany([][]float64{{1, inf, 2, 3}, {3, -inf, 2, 1}})
+	want := PlotMany([][]float64{{1, math.NaN(), 2, 3}, {3, math.NaN(), 2, 1}})
+	if got != want {
+		t.Errorf("infinite values should render as gaps\ngot:\n%s\nwant:\n%s", got, want)
+	}
+}
+
+func TestPlotWithoutFiniteValues(t *testing.T) {
+	for _, series := range [][]float64{
+		{math.NaN(), math.NaN()},
+		{math.Inf(1), math.Inf(-1)},
+	} {
+		if got, want := Plot(series), " 0.00 ┤"; got != want {
+			t.Errorf("Plot(%v) = %q, want %q", series, got, want)
+		}
+	}
+}
