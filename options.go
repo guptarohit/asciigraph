@@ -138,7 +138,9 @@ func UpperBound(max float64) Option {
 	return optionFunc(func(c *config) { c.UpperBound = &max })
 }
 
-// Offset sets the graphs offset.
+// Offset sets the vertical axis position within plot columns.
+// A nonpositive offset defaults to 3.
+// It is not label padding; an offset of 1 hides the labels.
 func Offset(o int) Option {
 	return optionFunc(func(c *config) { c.Offset = o })
 }
