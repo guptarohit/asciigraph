@@ -238,11 +238,10 @@ func main() {
 			}
 		}
 	}
+	if err := s.Err(); err != nil {
+		log.Fatal(err)
+	}
 	if !enableRealTime {
-		if err := s.Err(); err != nil {
-			log.Fatal(err)
-		}
-
 		if len(series) == 0 {
 			log.Fatal("no data")
 		}
