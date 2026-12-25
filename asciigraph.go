@@ -199,7 +199,11 @@ func PlotMany(data [][]float64, options ...Option) string {
 	} else {
 		maxWidth = int(math.Max(float64(maxNumLength), float64(minNumLength)))
 	}
-	leftPad := config.Offset + maxWidth
+	leftPad := config.Offset
+	// With Offset(1), the Y-axis replaces the label in the first cell.
+	if config.Offset > 1 {
+		leftPad += maxWidth
+	}
 
 	// axis and labels reusing the previously calculated values
 	for w, magnitude := range magnitudes {
