@@ -388,6 +388,31 @@ func TestPlot(t *testing.T) {
        0  100
        test caption`,
 		},
+
+		// Offset(1) hides the Y-axis labels.
+		{
+			[]float64{1, 1, 1, 1, 1, 1, 1, 1, 1},
+			[]Option{Offset(1), XAxisRange(0, 8), XAxisTickCount(3)},
+			`
+┼────────
+└┬───┬───┬
+ 0   4   8`,
+		},
+		{
+			[]float64{1, 1, 1, 1, 1, 1, 1, 1, 1},
+			[]Option{Offset(1), Caption("CPU")},
+			`
+┼────────
+    CPU`,
+		},
+		{
+			[]float64{1, 1, 1, 1, 1, 1, 1, 1, 1},
+			[]Option{Offset(1), SeriesLegends("CPU")},
+			`
+┼────────
+
+   \x1b[0m■\x1b[0m CPU`,
+		},
 	}
 
 	for i := range cases {
